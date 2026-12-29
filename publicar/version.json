@@ -1,6 +1,6 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "base": "1.0.1",
- "paquete": "app-1.0.1.zip",
- "notas": "MUBO se actualiza solo"
+ "paquete": "app-1.0.2.zip",
+ "notas": "MUBO ya aparece en el panel RAIKI"
 }

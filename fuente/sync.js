@@ -27,8 +27,12 @@ const DEV=LS.get('mubo-equipo')||(()=>{const d=uid()+uid();LS.set('mubo-equipo',
 const peers=new Map();
 const SY={sb:null,user:LS.get('mubo-cuenta'),ch:null,vivo:false,estado:'',t:0,busy:false,late:{},rk:{},baja:new Set(),nf:{},
   iniciar(){if(typeof crearSB==='undefined')return;try{this.sb=crearSB(SB_URL,SB_KEY,{auth:{storageKey:'mubo-raiki',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false},realtime:{params:{eventsPerSecond:30}}})}catch{return}
-    addEventListener('online',()=>this.conectar());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull();else this.push()});setInterval(()=>{if(!document.hidden){if(!this.vivo&&this.user&&!this.ch)this.conectar();this.pull();this.push()}},15000);setInterval(()=>this.soltar(),250)},
-  async entrar(correo,clave){const{data,error}=await this.sb.auth.signInWithPassword({email:correo.trim().toLowerCase(),password:clave});if(error)throw error;const u=data.user;this.user={email:u.email.toLowerCase(),nombre:u.user_metadata?.nombre||u.user_metadata?.name||u.user_metadata?.full_name||u.email.split('@')[0]};LS.set('mubo-cuenta',this.user);await this.conectar();return this.user},
+    addEventListener('online',()=>{this.conectar();this.aviso()});this.aviso();document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull();else this.push()});setInterval(()=>{if(!document.hidden){if(!this.vivo&&this.user&&!this.ch)this.conectar();this.pull();this.push()}},15000);setInterval(()=>this.soltar(),250)},
+  async entrar(correo,clave){const{data,error}=await this.sb.auth.signInWithPassword({email:correo.trim().toLowerCase(),password:clave});if(error)throw error;const u=data.user;this.user={email:u.email.toLowerCase(),nombre:u.user_metadata?.nombre||u.user_metadata?.name||u.user_metadata?.full_name||u.email.split('@')[0]};LS.set('mubo-cuenta',this.user);this.aviso();await this.conectar();return this.user},
+  /* Avisa al panel RAIKI que esta cuenta usa MUBO en este equipo (modelo y versión, nada del contenido) */
+  async aviso(){if(!this.user||!this.sb||!navigator.onLine)return;const u=navigator.userAgent,m=u.match(/Android [\d.]+;\s*([^;)]+)/),and=/Android/.test(u),ios=/iPad|iPhone/.test(u),so=/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux':'';
+    const nombre=and?(m&&!/^(K|wv)$/.test(m[1].trim())?'Android · '+m[1].replace(/Build.*/,'').trim():'Android'):ios?'iPad / iPhone':(so||'Navegador')+(so?' (navegador)':'');
+    try{await this.sb.rpc('registrar_app',{p_app:'mubo',p_device:DEV,p_plataforma:and?'android':ios?'ios':so?so.toLowerCase():'web',p_version:VERSION,p_nombre:nombre})}catch{}},
   async salir(){await this.push();this.cortar();try{await this.sb.auth.signOut({scope:'local'})}catch{}this.user=null;LS.set('mubo-cuenta',null);equipoUI()},
   cortar(){if(this.ch){try{this.sb.removeChannel(this.ch)}catch{}this.ch=null}this.vivo=false;peers.clear();equipoUI()},
   get sy(){return S.proj.sy},
