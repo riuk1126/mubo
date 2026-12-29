@@ -1,6 +1,6 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "base": "1.0.1",
- "paquete": "app-1.1.0.zip",
- "notas": "Lienzo infinito, línea de tiempo que crece, lápiz, listas, ajustes y tu mascota te recibe"
+ "paquete": "app-1.2.0.zip",
+ "notas": "Mascotas renovadas, Perrito y Capibara, animaciones nuevas y botón para minimizar la bandeja"
 }
