@@ -4,6 +4,7 @@ h=open('MUBO.html',encoding='utf8').read();i=h.index('<script>')
 j=h.index('</script>',i);h=h[:i]+'<script>'+open('mock.js',encoding='utf8').read()+h[j:]
 # dos "equipos" en el mismo navegador: bases locales separadas
 h=h.replace("indexedDB.open('muro',1)","indexedDB.open('muro'+(sessionStorage.EQ||''),1)").replace("const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}","const LS={get(k){k+=(sessionStorage.EQ||'');try{return JSON.parse(localStorage.getItem(k))}").replace("set(k,v){try{v==null","set(k,v){k+=(sessionStorage.EQ||'');try{v==null")
+h=h.replace('<script>','<script>["","a","b","c"].forEach(q=>{try{localStorage["mubo-elegida"+q]=localStorage["mubo-elegida"+q]||JSON.stringify(["local","ana@x.pe","beto@x.pe"])}catch{}});</script><script>',1)
 open('prueba.html','w',encoding='utf8').write(h)
 import subprocess,time
 sv=subprocess.Popen(['python3','-m','http.server','8130'],stdout=-3,stderr=-3);time.sleep(1)

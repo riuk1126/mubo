@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+  g=p.chromium.launch().new_page(viewport={'width':1200,'height':760});er=[];g.on('pageerror',lambda e:er.append(str(e)+(e.stack or '')[:400]));g.goto('file:///home/claude/muro/Muro.html');g.wait_for_timeout(2500);J=g.evaluate
+  st=lambda n:print(n,'→',J("pet.st"),J("[Math.round(pet.x),Math.round(pet.y)]"));shot=lambda n:g.screenshot(path=f'/tmp/{n}.png')
+  g.click('[data-a=menu]');g.click('#menu [data-a=cursor]');g.wait_for_timeout(200);g.click('[data-pk=chihuahua]');g.wait_for_timeout(1700);shot('b1')
+  g.click('[data-a=xside]');g.mouse.move(250,250,steps=4);g.wait_for_timeout(120);st('mover');g.wait_for_timeout(1500);st('llega')
+  g.mouse.click(120,620);g.wait_for_timeout(180);st('clic');g.wait_for_timeout(700)
+  xy=J("(()=>{const e=els()[1];return[e.x*S.v.z+S.v.x-30,e.y*S.v.z+S.v.y-60]})()");g.mouse.move(*xy,steps=3);g.wait_for_timeout(900);g.mouse.down();g.mouse.move(xy[0]+60,xy[1]+30,steps=6);g.wait_for_timeout(400);st('arrastre');shot('b2');g.mouse.up();g.keyboard.press('Control+z')
+  g.wait_for_timeout(800);g.mouse.click(*xy,button='right');g.wait_for_timeout(1200);st('menú');shot('b3');g.click('#cm [data-a=back]');g.wait_for_timeout(250);st('atrás');g.keyboard.press('Control+z')
+  g.wait_for_timeout(900);g.mouse.wheel(0,150);g.wait_for_timeout(120);st('rueda');g.wait_for_timeout(800);g.keyboard.press('f')
+  for i in range(9):g.mouse.move(500+(i%2)*60,400)
+  g.wait_for_timeout(100);st('agitar suave');g.wait_for_timeout(2200)
+  for i in range(9):g.mouse.move(400+(i%2)*330,400)
+  g.wait_for_timeout(100);st('agitar fuerte');g.wait_for_timeout(2600)
+  J("juguete('ball')");g.wait_for_timeout(2600);st('pelota');shot('b4');J("juguete('ball')")
+  J("juguete('treat')");g.wait_for_timeout(2300);st('premio');g.wait_for_timeout(2500)
+  J("juguete('laser')");g.mouse.move(700,300,steps=3);g.wait_for_timeout(900);st('láser');J("juguete('laser')")
+  J("juguete('bed')");g.wait_for_timeout(2600);st('cama');shot('b5');J("juguete('bed')")
+  J("setPet({k:'serpiente'})");g.mouse.move(300,300,steps=4);g.wait_for_timeout(250);g.mouse.move(800,420,steps=12);g.wait_for_timeout(230);st('serpiente');shot('b6')
+  print('ms/cuadro',J("(()=>{const x=mkCanvas(400,400).getContext('2d');const t=performance.now();for(let i=0;i<200;i++)pet.draw(x,PET,200,200,1.1);return((performance.now()-t)/200).toFixed(2)})()"),er)

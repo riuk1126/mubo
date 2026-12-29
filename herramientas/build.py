@@ -8,10 +8,12 @@ for d,n,V in F:
     c+=f'@font-face{{font-family:"{n}";font-weight:{w};font-style:{s};src:url(data:font/woff2;base64,{b}) format("woff2")}}\n'
 r=lambda f:open('src/'+f,encoding='utf8').read()
 V=open('version.txt').read().strip()
-sim=r('logo_simbolo.txt').strip();fon=r('logo_fondo.txt').strip()
-svgs='<svg viewBox="860 1060 4000 3620" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="%s"/></svg>'%sim
-svgl='<svg viewBox="0 0 5721.41 5721.41" aria-hidden="true"><path fill="#B9F429" d="%s"/><path fill="#000" fill-rule="evenodd" d="%s"/></svg>'%(fon,sim)
-app=r('app.js').replace('/*PET*/',r('pet.js')).replace('/*SYNC*/',r('sync.js')).replace('/*HOME*/',r('home.js')).replace('/*UPD*/',r('update.js'))
-js="'use strict';\nconst VERSION='%s',LOGOP='%s',LOGO='%s';\n"%(V,sim,svgl)+r('materials.js')+r('engine.js')+app
+sim=r('logo_simbolo.txt').strip();fon=r('logo_fondo.txt').strip();pz=r('logo_partes.txt').strip().split('\n')
+import json
+gr=''.join('<path class="lp l%d" fill-rule="evenodd" d="%s"/>'%(i,pz[6]+pz[7] if i==6 else pz[i]) for i in(0,5,4,6,3,1,2))
+svgs='<svg viewBox="860 1060 4000 3620" aria-hidden="true"><g fill="currentColor">%s</g></svg>'%gr
+svgl='<svg viewBox="0 0 5721.41 5721.41" aria-hidden="true"><path fill="#B9F429" d="%s"/><g fill="#000">%s</g></svg>'%(fon,gr)
+app=r('app.js').replace('/*PET*/',r('pet.js')).replace('/*SYNC*/',r('sync.js')).replace('/*EXTRA*/',r('extra.js')).replace('/*CARGA*/',r('carga.js')).replace('/*HOME*/',r('home.js')).replace('/*UPD*/',r('update.js'))
+js="'use strict';\nconst VERSION='%s',LOGOP='%s',LOGO='%s',LOGOPZ=%s;\n"%(V,sim,svgl,json.dumps(pz))+r('materials.js')+r('engine.js')+app
 h=r('index.html').replace('<!--LOGO-->',svgs).replace('/*FONTS*/',c).replace('/*CSS*/',r('style.css')).replace('<script>/*JS*/</script>','<script>'+r('vendor-sb.js')+'</script>\n<script>'+js+'</script>')
 open('MUBO.html','w',encoding='utf8').write(h);print(len(h)//1024,'KB')
