@@ -1,6 +1,6 @@
 {
- "version": "1.2.0",
- "base": "1.0.1",
- "paquete": "app-1.2.0.zip",
- "notas": "Mascotas renovadas, Perrito y Capibara, animaciones nuevas y botón para minimizar la bandeja"
+ "version": "1.3.0",
+ "base": "1.3.0",
+ "paquete": "app-1.3.0.zip",
+ "notas": "Pinterest dentro de MUBO, al costado: busca y toca + para agregar la foto al tablero. La mascota va pegada al lápiz y todos los animales están redibujados."
 }

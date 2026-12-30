@@ -1,0 +1,7 @@
+{
+  "appId": "com.arquizo.protop",
+  "appName": "Protop",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#161616", "allowMixedContent": false, "captureInput": true, "webContentsDebuggingEnabled": false }
+}

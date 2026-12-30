@@ -1,0 +1,4 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+  g=p.chromium.launch().new_page(viewport=dict(width=1280,height=800));g.goto('file:///tmp/ext.html');g.wait_for_timeout(800)
+  print(g.evaluate("""()=>{const R=[];for(const k of Object.keys(SP))for(const dt of[.016,.033,.05,.09]){const m=Object.assign(new Mascota(),{x:300,y:300,mx:300,my:300,seen:true,last:0,movedAt:0,mt:0,s0:0,rev:[],P:T0(),T:T0()});let mal='',now=100;const sv=PET.k;PET.k=k;HM.hidden=true;for(let i=0;i<600;i++){now+=dt;m.last=now;m.movedAt=now;m.mt=now;const a=i%90<60?now*2.6:0;const X=600+Math.cos(a)*280,Y=400+Math.sin(a)*200;m.mvx=(X-m.mx)/dt*.3;m.mvy=(Y-m.my)/dt*.3;m.mx=X;m.my=Y;m.st=pensar(m,now,dt);m.step(dt,PET);const L=m.parts(PET);for(const q of L)for(const v of[q.p,q.a,q.b,...(q.q||[])])if(v&&v.some(z=>!isFinite(z)||Math.abs(z)>150)){mal=mal||(i+' '+q.k+JSON.stringify(v)+JSON.stringify(m.P))}}PET.k=sv;if(mal)R.push([k,dt,mal.slice(0,420)])}return R}"""))

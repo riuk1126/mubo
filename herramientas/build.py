@@ -13,7 +13,7 @@ import json
 gr=''.join('<path class="lp l%d" fill-rule="evenodd" d="%s"/>'%(i,pz[6]+pz[7] if i==6 else pz[i]) for i in(0,5,4,6,3,1,2))
 svgs='<svg viewBox="860 1060 4000 3620" aria-hidden="true"><g fill="currentColor">%s</g></svg>'%gr
 svgl='<svg viewBox="0 0 5721.41 5721.41" aria-hidden="true"><path fill="#B9F429" d="%s"/><g fill="#000">%s</g></svg>'%(fon,gr)
-app=r('app.js').replace('/*PET*/',r('pet.js')).replace('/*SYNC*/',r('sync.js')).replace('/*EXTRA*/',r('extra.js')).replace('/*CARGA*/',r('carga.js')).replace('/*HOME*/',r('home.js')).replace('/*UPD*/',r('update.js'))
+app=r('app.js').replace('/*PET*/',r('pet.js')).replace('/*SYNC*/',r('sync.js')).replace('/*PIN*/',r('pin.js')).replace('/*EXTRA*/',r('extra.js')).replace('/*CARGA*/',r('carga.js')).replace('/*HOME*/',r('home.js')).replace('/*UPD*/',r('update.js'))
 js="'use strict';\nconst VERSION='%s',LOGOP='%s',LOGO='%s',LOGOPZ=%s;\n"%(V,sim,svgl,json.dumps(pz))+r('materials.js')+r('engine.js')+app
 h=r('index.html').replace('<!--LOGO-->',svgs).replace('/*FONTS*/',c).replace('/*CSS*/',r('style.css')).replace('<script>/*JS*/</script>','<script>'+r('vendor-sb.js')+'</script>\n<script>'+js+'</script>')
 open('MUBO.html','w',encoding='utf8').write(h);print(len(h)//1024,'KB')

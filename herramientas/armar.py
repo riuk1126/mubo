@@ -2,6 +2,8 @@ import re,os,shutil,subprocess,glob
 os.chdir('/home/claude/apk');M='/home/claude/muro/';VER=open(M+'version.txt').read().strip();COD=str(sum(int(x)*y for x,y in zip(VER.split('.'),(10000,100,1))))
 shutil.rmtree('mubo',ignore_errors=True);shutil.copytree('raw','mubo')
 def ed(p,f):s=open(p,encoding='utf8').read();n=f(s);assert n!=s,p;open(p,'w',encoding='utf8').write(n)
+# ventana de Pinterest (nativo/MuboPin.java, compilada en GitHub Actions)
+for q in glob.glob('pin/*'):shutil.copy(q,'mubo/smali/com/arquizo/protop/')
 ed('mubo/smali/com/arquizo/protop/ProtopNative.smali',lambda s:s.replace('"Descargas/Protop"','"Descargas/MUBO"').replace('"/Protop"','"/MUBO"').replace('const-string v5, "Protop"','const-string v5, "MUBO"').replace('"Protop.apk"','"MUBO.apk"').replace('https://github.com/riuk1126/protop/releases/latest/download/Protop.apk',''))
 ed('mubo/assets/capacitor.config.json',lambda s:s.replace('com.arquizo.protop','com.arquizo.mubo').replace('"Protop"','"MUBO"').replace('#161616','#B9F429'))
 import struct,hashlib

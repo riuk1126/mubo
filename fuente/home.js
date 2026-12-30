@@ -1,6 +1,6 @@
 /* ---------- Pantalla de inicio ---------- */
 let hv='abrir',DOCS=[];const HM=$('#home');
-async function irInicio(){endText();closeTray();side=null;insp();S.sel.clear();refreshSel();await autosave();SY.push();HM.hidden=false;hv='abrir';if(S.tool==='pen')inkModo(false);pintaInicio();pestanas();cargaDocs()}
+async function irInicio(){PIN.cerrar();endText();closeTray();side=null;insp();S.sel.clear();refreshSel();await autosave();SY.push();HM.hidden=false;hv='abrir';if(S.tool==='pen')inkModo(false);pintaInicio();pestanas();cargaDocs()}
 function salirInicio(){HM.hidden=true;setTimeout(()=>petDo('saluda'),500);fit();SY.conectar();cv.focus({preventScroll:true})}
 function pestanas(){HM.querySelectorAll('[data-hv]').forEach(b=>{b.classList.toggle('on',b.dataset.hv===hv);b.setAttribute('aria-pressed',b.dataset.hv===hv)})}
 async function cargaDocs(){const yo=SY.user?.email;DOCS=(await store('all')).filter(p=>!p.sy||p.sy.user===yo).map(p=>({id:p.id,n:p.name,t:p.thumb,d:p.date,due:p.sy?.dueno,sy:!!p.sy,sub:!p.sy||p.sy.dirty.length}));pintaInicio();const R=await SY.lista();if(!R||SY.user?.email!==yo)return;const ids=new Set(R.map(q=>q.id));for(const q of R){const p=DOCS.find(z=>z.id===q.id),v={id:q.id,n:q.nombre,t:q.mini||p?.t,d:Date.parse(q.actualizado),due:q.dueno,sy:true};if(p)Object.assign(p,v);else DOCS.push(v)}for(const p of DOCS.slice())if(p.sy&&!ids.has(p.id)&&p.id!==S.proj.id){DOCS.splice(DOCS.indexOf(p),1);store('del',p.id)}pintaInicio()}
