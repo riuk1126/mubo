@@ -1,0 +1,27 @@
+Physical size: 2560x1600
+ Physical density: 320
+
+instala 1.2.0 Performing Streamed Install
+Success
+
+https://localhost/ 1.2.0
+actualiza a 1.3.0 Performing Streamed Install
+Success
+
+["1.3.0","sigue",true,1280,800,2]
+True
+pinterest https://www.pinterest.com/search/pins/?q=sala%20de%20estar%20moderna
+{"u":"https://www.pinterest.com/search/pins/?q=sala%20de%20estar%20moderna","mas":4,"img":14,"t":"Search\nsala de estar moderna\nMinimalista\nPequenas\nGrande\nDesign de\nLuxo\nIdéias de\nElegantes\nDecoração de\nModelos de\nSponsored\nMore ideas for the season\nGet Pinterest app\nContinue with email\nContinue with Google\nBy continuing, you agree to Pinterest's Terms of Service and acknowledge you've read our Privacy Policy. Notice at collection.","w":511,"h":703}
+{"u":"https://www.pinterest.com/search/pins/?q=sala%20de%20estar%20moderna","mas":4,"img":14,"t":"Search\nsala de estar moderna\nMinimalista\nPequenas\nGrande\nDesign de\nLuxo\nIdéias de\nElegantes\nDecoração de\nModelos de\nSponsored\nMore ideas for the season\nGet Pinterest app\nContinue with email\nContinue with Google\nBy continuing, you agree to Pinterest's Terms of Service and acknowledge you've read our Privacy Policy. Notice at collection.","w":511,"h":703}
+['https://i.pinimg.com/236x/dd/49/9d/dd499de9e766f14acfb2bf369ffef296.jpg', 'https://i.pinimg.com/236x/92/44/2e/92442efaded16b9731a28078b179f121.jpg', 'https://i.pinimg.com/236x/ac/f8/a0/acf8a05252fa2ee14f0e1887202d81fd.jpg']
+foto sola https://i.pinimg.com/236x/dd/49/9d/dd499de9e766f14acfb2bf369ffef296.jpg object
+[[216, 40], [216, 418], [216, 861]]
+fotos en el tablero [[842,647,736,1104]]
+[[216, 40], [216, 418], [216, 861]]
+fotos en el tablero [[842,647,736,1104],[405,647,736,1307]]
+[[216, 40], [216, 418], [216, 861]]
+con toque largo 3
+campo [255.5, 234.58984375] https://www.pinterest.com/login/
+campo con teclado [320,"INPUT",265.984375]
+cerrada [1280,1280,"1.3.0"]
+
