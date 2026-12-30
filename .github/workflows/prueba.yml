@@ -1,0 +1,30 @@
+name: Probar en tablet virtual
+on:
+  push:
+    branches: [prueba]
+permissions:
+  contents: write
+jobs:
+  tablet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install websocket-client requests
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 prueba.py || true
+      - if: always()
+        run: |
+          mkdir -p /tmp/s && cp res/* /tmp/s/ || true
+          git config user.name RAIKI && git config user.email raiki@users.noreply.github.com
+          git checkout -q --orphan salida && git rm -rfq . && cp /tmp/s/* . && git add -A && git commit -qm "Prueba" && git push -f origin HEAD:salida
