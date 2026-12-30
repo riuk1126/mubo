@@ -1,0 +1,31 @@
+name: Compilar puente nativo
+on:
+  push:
+    branches: [nativo]
+    paths: ['nativo/**', '.github/workflows/nativo.yml']
+permissions:
+  contents: write
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - working-directory: nativo
+        run: |
+          npm install
+          mkdir www && echo '<!doctype html>' > www/index.html
+          npx cap add android
+          cp MainActivity.java ProtopNative.java MuboPin.java android/app/src/main/java/com/arquizo/protop/
+          npx cap sync android
+          cd android && ./gradlew assembleRelease --no-daemon -q 2>&1 | tee ../salida.txt; exit ${PIPESTATUS[0]}
+      - if: always()
+        run: |
+          mkdir -p /tmp/s && cp nativo/salida.txt /tmp/s/ || true
+          cp nativo/android/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/s/puente.apk || true
+          git config user.name RAIKI && git config user.email raiki@users.noreply.github.com
+          git checkout -q --orphan salida && git rm -rfq . && cp /tmp/s/* . && git add -f puente.apk salida.txt; git commit -qm "Puente compilado" && git push -f origin HEAD:salida
