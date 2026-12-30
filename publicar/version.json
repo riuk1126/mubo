@@ -1,6 +1,6 @@
 {
- "version": "1.3.0",
+ "version": "1.4.0",
  "base": "1.3.0",
- "paquete": "app-1.3.0.zip",
- "notas": "Pinterest dentro de MUBO, al costado: busca y toca + para agregar la foto al tablero. La mascota va pegada al lápiz y todos los animales están redibujados."
+ "paquete": "app-1.4.0.zip",
+ "notas": "Botón Explotar: separa la línea de tiempo en piezas sueltas para editar cada texto, línea y punto. 12 plantillas nuevas de vision board, líneas de tiempo y planes."
 }
